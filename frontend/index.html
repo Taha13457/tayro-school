@@ -1,0 +1,833 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d0a">
+  <title>TAYRO SCHOOL | داشبورد هوشمند</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================== -->
+<!-- صفحه ورود -->
+<!-- ============================== -->
+
+<section id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="auth-logo">TAYRO<span>.</span></div>
+
+    <div class="auth-heading">
+      <span class="tag">YOUR SMART STUDY ASSISTANT</span>
+      <h1 id="authTitle">خوش برگشتی!</h1>
+      <p id="authSubtitle">برای ادامه وارد حساب خودت شو.</p>
+    </div>
+
+    <form id="authForm">
+      <div id="nameGroup" class="form-group hidden">
+        <label for="authName">نام و نام خانوادگی</label>
+        <input id="authName" type="text" placeholder="نام خودت را وارد کن" maxlength="60">
+      </div>
+
+      <div class="form-group">
+        <label for="authEmail">ایمیل</label>
+        <input id="authEmail" type="email" placeholder="example@gmail.com" autocomplete="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="authPassword">رمز عبور</label>
+        <input id="authPassword" type="password" placeholder="حداقل ۸ کاراکتر" minlength="8" required>
+      </div>
+
+      <p id="authMessage" class="auth-message"></p>
+
+      <button id="authSubmit" type="submit" class="submit-btn">
+        ورود به حساب
+      </button>
+    </form>
+
+    <p class="auth-switch">
+      <span id="switchText">حساب کاربری نداری؟</span>
+      <button type="button" id="switchAuth">ثبت‌نام کن</button>
+    </p>
+  </div>
+</section>
+
+<!-- ============================== -->
+<!-- برنامه اصلی -->
+<!-- ============================== -->
+
+<div class="app hidden" id="app">
+
+  <aside class="sidebar">
+    <h2 class="logo">TAYRO<span>.</span></h2>
+
+    <nav>
+      <a href="#dashboard" class="active">داشبورد</a>
+      <a href="#daily">برنامه روزانه</a>
+      <a href="#subjects">درس‌های من</a>
+      <a href="#aiChat">هوش مصنوعی TAYRO</a>
+      <a href="#settings">تنظیمات</a>
+    </nav>
+
+    <div class="sidebar-footer">Powered by TAYRO AI</div>
+  </aside>
+
+  <main class="main-content">
+
+    <!-- نوار بالایی؛ همیشه در صفحه‌های داخلی باقی می‌ماند -->
+    <header class="topbar">
+      <h2 id="topbarTitle">داشبورد من</h2>
+
+      <div class="user-area">
+        <span id="userWelcome">خوش آمدی!</span>
+
+        <button id="logoutBtn" class="logout-btn">
+          خروج از حساب
+        </button>
+      </div>
+    </header>
+
+    <!-- ============================== -->
+    <!-- داشبورد -->
+    <!-- ============================== -->
+
+    <section id="dashboard">
+
+      <section class="welcome">
+        <span class="tag">YOUR SMART STUDY ASSISTANT</span>
+        <h1 id="welcomeName">سلام! آماده‌ای؟</h1>
+        <p>امروز یک فرصت جدید برای پیشرفتته.</p>
+      </section>
+
+      <section class="dashboard-cards">
+
+        <div class="card">
+          <h3>برنامه امروز</h3>
+          <p id="dashboardTaskCount">هنوز برنامه‌ای ثبت نشده</p>
+        </div>
+
+        <div class="card">
+          <h3>درس‌های من</h3>
+          <p id="subjectCount">۰ درس ثبت شده</p>
+        </div>
+
+        <div class="card">
+          <h3>پیشرفت من</h3>
+          <p id="progressValue">۰ درصد</p>
+        </div>
+
+      </section>
+
+    </section>
+
+    <!-- ============================== -->
+    <!-- برنامه روزانه -->
+    <!-- ============================== -->
+
+    <section class="simple-section daily-planner hidden" id="daily">
+
+      <div class="section-header">
+        <div>
+          <span class="tag">YOUR DAILY ROUTINE</span>
+          <h2>برنامه‌ریز روزانه</h2>
+          <p>برنامه مطالعاتی خودت رو بساز و قدم‌به‌قدم پیش برو.</p>
+        </div>
+
+        <button type="button" id="addStudyTaskBtn">
+          + برنامه جدید
+        </button>
+      </div>
+
+      <div class="daily-date-panel">
+        <div>
+          <span class="tag">SELECT YOUR DAY</span>
+          <h3>برنامه کدوم روز رو می‌خوای ببینی؟</h3>
+        </div>
+
+        <input type="date" id="studyDate">
+      </div>
+
+      <div class="daily-stats">
+
+        <div class="daily-stat-card">
+          <span class="stat-label">کل برنامه‌ها</span>
+          <strong id="dailyTotalTasks">۰</strong>
+          <span class="stat-caption">برنامه ثبت‌شده</span>
+        </div>
+
+        <div class="daily-stat-card">
+          <span class="stat-label">انجام‌شده</span>
+          <strong id="dailyCompletedTasks">۰</strong>
+          <span class="stat-caption">کار تکمیل‌شده</span>
+        </div>
+
+        <div class="daily-stat-card">
+          <span class="stat-label">زمان مطالعه</span>
+          <strong id="dailyStudyMinutes">۰</strong>
+          <span class="stat-caption">دقیقه برنامه‌ریزی‌شده</span>
+        </div>
+
+        <div class="daily-stat-card">
+          <span class="stat-label">پیشرفت امروز</span>
+          <strong id="dailyProgressPercent">۰٪</strong>
+          <span class="stat-caption">درصد تکمیل برنامه</span>
+        </div>
+
+      </div>
+
+      <div class="daily-progress-panel">
+        <div class="progress-heading">
+          <strong>پیشرفت برنامه امروز</strong>
+          <span id="dailyProgressText">۰ از ۰ برنامه</span>
+        </div>
+
+        <div class="daily-progress-track">
+          <div id="dailyProgressBar" class="daily-progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- برنامه‌ریزی هوشمند -->
+      <div class="smart-scheduler-panel">
+
+        <div class="smart-scheduler-heading">
+          <div>
+            <span class="tag">SMART SCHEDULER</span>
+            <h3>برنامه‌ریزی هوشمند</h3>
+            <p>مدت مطالعه و ساعت آزاد خودت رو مشخص کن تا برنامه‌ها مرتب بشن.</p>
+          </div>
+
+          <div class="smart-icon">✦</div>
+        </div>
+
+        <form id="smartScheduleForm">
+
+          <div class="smart-schedule-fields">
+
+            <div class="form-group">
+              <label for="smartStartTime">شروع مطالعه</label>
+              <input type="time" id="smartStartTime" value="08:00" required>
+            </div>
+
+            <div class="form-group">
+              <label for="smartEndTime">پایان مطالعه</label>
+              <input type="time" id="smartEndTime" value="20:00" required>
+            </div>
+
+            <div class="form-group">
+              <label for="smartBreakMinutes">استراحت بین برنامه‌ها (دقیقه)</label>
+              <input type="number" id="smartBreakMinutes" value="10" min="0" max="120" required>
+            </div>
+
+          </div>
+
+          <p id="smartScheduleMessage" class="auth-message"></p>
+
+          <button type="submit" id="smartScheduleBtn" class="smart-schedule-btn">
+            ✦ ساخت برنامه هوشمند
+          </button>
+
+        </form>
+
+        <p class="smart-scheduler-note">
+          برنامه‌های ثبت‌شده قبلی حفظ می‌شن و زمان‌بندی جدید با اون‌ها تداخل نخواهد داشت.
+        </p>
+
+      </div>
+
+      <div class="daily-tasks-section">
+
+        <div class="daily-tasks-heading">
+          <div>
+            <span class="tag">YOUR STUDY TIMELINE</span>
+            <h3>کارهای امروز</h3>
+            <p>برنامه‌های روزانه‌ات رو مدیریت کن.</p>
+          </div>
+
+          <span id="dailyTaskDateLabel" class="daily-date-label"></span>
+        </div>
+
+        <div id="studyTasksContainer" class="study-tasks-container">
+          <div class="empty-files">
+            هنوز برنامه‌ای برای این روز ثبت نکردی.
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ============================== -->
+    <!-- درس‌ها -->
+    <!-- ============================== -->
+
+    <section class="subjects-section hidden" id="subjects">
+
+      <div class="section-header">
+        <div>
+          <h2>درس‌های من</h2>
+          <p>درس‌ها و موضوعات آموزشی خودت را مدیریت کن.</p>
+        </div>
+
+        <button id="addSubjectBtn">+ افزودن درس</button>
+      </div>
+
+      <div class="subjects-container" id="subjectsContainer"></div>
+
+    </section>
+
+    <!-- ============================== -->
+    <!-- جزئیات درس -->
+    <!-- ============================== -->
+
+    <section class="simple-section hidden" id="subjectDetailSection">
+
+      <div class="section-header subject-detail-header">
+        <div>
+          <span class="tag">TAYRO / SUBJECT LIBRARY</span>
+          <h2 id="detailSubjectName">نام درس</h2>
+          <p id="detailSubjectDescription">کتاب‌ها و جزوه‌های مربوط به این درس</p>
+        </div>
+
+        <button type="button" id="backToSubjectsBtn" class="back-subject-btn">
+          <span>←</span>
+          بازگشت به درس‌ها
+        </button>
+      </div>
+
+      <div class="subject-upload-box">
+
+        <div class="upload-heading">
+          <div class="upload-heading-icon">＋</div>
+
+          <div>
+            <span class="tag">ADD NEW RESOURCE</span>
+            <h3>کتابخانه‌ات رو کامل‌تر کن</h3>
+            <p>کتاب درسی یا جزوه موردنظرت رو به این درس اضافه کن.</p>
+          </div>
+        </div>
+
+        <form id="subjectFileForm">
+
+          <label for="subjectPdfInput" class="pdf-dropzone" id="subjectPdfDropzone">
+
+            <div class="pdf-upload-icon">
+              <span>PDF</span>
+              <div class="upload-plus">+</div>
+            </div>
+
+            <div class="dropzone-text">
+              <h4>فایل PDF رو اینجا انتخاب کن</h4>
+              <p>برای انتخاب فایل کلیک کن یا اون رو به این قسمت بکش.</p>
+            </div>
+
+            <span class="browse-file-btn">انتخاب فایل</span>
+
+            <input type="file" id="subjectPdfInput" accept=".pdf,application/pdf" required>
+
+          </label>
+
+          <div class="selected-pdf" id="selectedPdfInfo">
+            <div class="selected-pdf-icon">PDF</div>
+
+            <div class="selected-pdf-details">
+              <strong id="selectedPdfName">نام فایل</strong>
+              <span id="selectedPdfMeta">حجم فایل</span>
+            </div>
+
+            <span class="selected-pdf-check">✓</span>
+          </div>
+
+          <p id="subjectFileMessage" class="auth-message"></p>
+
+          <div class="upload-footer">
+            <p class="upload-hint">
+              <span>ⓘ</span>
+              فقط PDF · حداکثر حجم فایل ۲۰ مگابایت
+            </p>
+
+            <button type="submit" id="uploadSubjectFileBtn" class="upload-main-btn">
+              آپلود فایل
+              <span>↑</span>
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+
+      <div class="subject-files-area">
+
+        <div class="files-section-heading">
+          <div>
+            <span class="tag">YOUR COLLECTION</span>
+            <h3>کتاب‌ها و جزوه‌های من</h3>
+            <p>تمام فایل‌های ذخیره‌شده برای این درس</p>
+          </div>
+
+          <div class="files-section-icon">▤</div>
+        </div>
+
+        <div id="subjectFilesContainer" class="subject-files-container">
+          <div class="empty-files">
+            هنوز کتاب یا جزوه‌ای برای این درس آپلود نکردی.
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ============================== -->
+    <!-- هوش مصنوعی -->
+    <!-- ============================== -->
+
+    <section class="ai-section hidden" id="aiChat">
+
+      <div class="ai-header">
+        <div>
+          <span class="tag">YOUR SMART STUDY ASSISTANT</span>
+          <h2>TAYRO AI</h2>
+          <p>دستیار هوشمند آموزشی تو</p>
+        </div>
+
+        <div class="ai-status">
+          <span class="status-dot"></span>
+          آماده پاسخ‌گویی
+        </div>
+      </div>
+
+      <div class="ai-chat-box" id="aiChatBox">
+        <div class="ai-message assistant">
+          سلام! من TAYRO AI هستم.
+          <br>
+          می‌تونم در یادگیری درس‌ها، حل تمرین‌ها و برنامه‌ریزی مطالعاتی کمکت کنم.
+          <br>
+          از کجا شروع کنیم؟
+        </div>
+      </div>
+
+      <form id="aiChatForm" class="ai-input-area">
+
+        <textarea
+                id="aiMessage"
+                placeholder="پیامت رو اینجا بنویس..."
+                rows="1"
+                maxlength="4000"
+                required
+        ></textarea>
+
+        <button type="submit" id="aiSendBtn">ارسال</button>
+
+      </form>
+
+      <p class="ai-disclaimer">
+        پاسخ‌های هوش مصنوعی ممکن است نیاز به بررسی داشته باشند.
+      </p>
+
+    </section>
+
+    <!-- ============================== -->
+    <!-- تنظیمات TAYRO SCHOOL -->
+    <!-- ============================== -->
+
+    <section class="simple-section settings-section hidden" id="settings">
+
+      <div class="section-header">
+        <div>
+          <span class="tag">PERSONALIZE YOUR EXPERIENCE</span>
+          <h2>تنظیمات</h2>
+          <p>حساب کاربری و محیط TAYRO SCHOOL رو مدیریت کن.</p>
+        </div>
+
+        <div class="settings-header-icon">⚙</div>
+      </div>
+
+      <!-- حساب کاربری -->
+      <div class="settings-card">
+
+        <div class="settings-card-heading">
+          <div class="settings-icon">♙</div>
+          <div>
+            <h3>حساب کاربری</h3>
+            <p>اطلاعات حساب خودت رو مشاهده کن.</p>
+          </div>
+        </div>
+
+        <div class="settings-fields">
+
+          <div class="form-group">
+            <label for="settingsName">نام و نام خانوادگی</label>
+            <input
+                    type="text"
+                    id="settingsName"
+                    placeholder="نام کاربری"
+                    maxlength="60"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="settingsEmail">ایمیل حساب</label>
+            <input
+                    type="email"
+                    id="settingsEmail"
+                    placeholder="example@gmail.com"
+                    disabled
+            >
+          </div>
+
+        </div>
+
+        <p class="settings-hint">
+          ایمیل حساب در این قسمت فقط نمایش داده می‌شود.
+        </p>
+
+        <button type="button" id="saveProfileSettingsBtn" class="settings-save-btn">
+          ذخیره اطلاعات حساب
+        </button>
+
+        <p id="settingsProfileMessage" class="auth-message"></p>
+
+      </div>
+
+      <!-- ظاهر سایت -->
+      <div class="settings-card">
+
+        <div class="settings-card-heading">
+          <div class="settings-icon">◐</div>
+          <div>
+            <h3>شخصی‌سازی ظاهر</h3>
+            <p>نمایش و رنگ محیط کاربری رو تنظیم کن.</p>
+          </div>
+        </div>
+
+        <div class="settings-fields">
+
+          <div class="form-group">
+            <label for="settingsTheme">حالت نمایش</label>
+            <select id="settingsTheme">
+              <option value="dark">حالت تاریک</option>
+              <option value="light">حالت روشن</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="settingsAccent">رنگ اصلی سایت</label>
+            <select id="settingsAccent">
+              <option value="green">سبز TAYRO</option>
+              <option value="blue">آبی</option>
+              <option value="purple">بنفش</option>
+              <option value="red">قرمز</option>
+            </select>
+          </div>
+
+        </div>
+
+        <button type="button" id="saveAppearanceSettingsBtn" class="settings-save-btn">
+          ذخیره ظاهر سایت
+        </button>
+
+      </div>
+
+      <!-- تنظیمات مطالعه -->
+      <div class="settings-card">
+
+        <div class="settings-card-heading">
+          <div class="settings-icon">◷</div>
+          <div>
+            <h3>تنظیمات مطالعه</h3>
+            <p>مقادیر پیش‌فرض برنامه‌ریزی مطالعاتی رو مشخص کن.</p>
+          </div>
+        </div>
+
+        <div class="settings-fields">
+
+          <div class="form-group">
+            <label for="settingsStudyDuration">مدت پیش‌فرض مطالعه (دقیقه)</label>
+            <input
+                    type="number"
+                    id="settingsStudyDuration"
+                    min="5"
+                    max="1440"
+                    value="60"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="settingsBreakDuration">مدت پیش‌فرض استراحت (دقیقه)</label>
+            <input
+                    type="number"
+                    id="settingsBreakDuration"
+                    min="0"
+                    max="120"
+                    value="10"
+            >
+          </div>
+
+        </div>
+
+        <button type="button" id="saveStudySettingsBtn" class="settings-save-btn">
+          ذخیره تنظیمات مطالعه
+        </button>
+
+      </div>
+
+      <!-- اعلان‌ها -->
+      <div class="settings-card">
+
+        <div class="settings-card-heading">
+          <div class="settings-icon">♧</div>
+          <div>
+            <h3>اعلان‌ها و یادآوری‌ها</h3>
+            <p>مشخص کن چه یادآوری‌هایی برایت فعال باشند.</p>
+          </div>
+        </div>
+
+        <div class="settings-toggle-list">
+
+          <label class="settings-toggle-item" for="settingsTaskReminder">
+            <div>
+              <strong>یادآوری برنامه‌های روزانه</strong>
+              <span>یادآوری زمان برنامه‌های مطالعاتی</span>
+            </div>
+            <input type="checkbox" id="settingsTaskReminder" checked>
+          </label>
+
+          <label class="settings-toggle-item" for="settingsCompletionNotice">
+            <div>
+              <strong>اعلان تکمیل برنامه</strong>
+              <span>نمایش پیام هنگام تکمیل یک برنامه</span>
+            </div>
+            <input type="checkbox" id="settingsCompletionNotice" checked>
+          </label>
+
+        </div>
+
+        <button type="button" id="saveNotificationSettingsBtn" class="settings-save-btn">
+          ذخیره تنظیمات اعلان‌ها
+        </button>
+
+      </div>
+
+      <!-- امنیت -->
+      <div class="settings-card">
+
+        <div class="settings-card-heading">
+          <div class="settings-icon">♢</div>
+          <div>
+            <h3>امنیت و حساب کاربری</h3>
+            <p>مدیریت دسترسی به حساب کاربری.</p>
+          </div>
+        </div>
+
+        <div class="settings-danger-area">
+          <div>
+            <strong>خروج از حساب کاربری</strong>
+            <p>از حساب فعلی خود خارج شو.</p>
+          </div>
+
+          <button type="button" id="settingsLogoutBtn" class="logout-btn">
+            خروج از حساب
+          </button>
+        </div>
+
+      </div>
+
+      <!-- درباره برنامه -->
+      <div class="settings-card settings-about-card">
+
+        <div class="settings-card-heading">
+          <div class="settings-icon">ⓘ</div>
+          <div>
+            <h3>درباره TAYRO SCHOOL</h3>
+            <p>دستیار هوشمند مدیریت و برنامه‌ریزی مطالعه.</p>
+          </div>
+        </div>
+
+        <div class="settings-about-info">
+          <div>
+            <span>نام برنامه</span>
+            <strong>TAYRO SCHOOL</strong>
+          </div>
+
+          <div>
+            <span>نسخه</span>
+            <strong>1.0.0</strong>
+          </div>
+
+          <div>
+            <span>وضعیت</span>
+            <strong class="settings-status">در حال توسعه</strong>
+          </div>
+        </div>
+
+        <div class="settings-brand">
+          TAYRO<span>.</span>
+          <small>YOUR SMART STUDY ASSISTANT</small>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<!-- ============================== -->
+<!-- پنجره افزودن درس -->
+<!-- ============================== -->
+
+<div class="modal-overlay" id="subjectModal" aria-hidden="true">
+
+  <div class="modal" role="dialog" aria-modal="true">
+
+    <div class="modal-header">
+      <h2>افزودن درس جدید</h2>
+
+      <button class="close-btn" id="closeModal" type="button">×</button>
+    </div>
+
+    <form id="subjectForm">
+
+      <label for="subjectName">نام درس</label>
+      <input
+              type="text"
+              id="subjectName"
+              placeholder="مثلاً ریاضی"
+              required
+              maxlength="50"
+      >
+
+      <label for="subjectDescription">توضیحات</label>
+      <textarea
+              id="subjectDescription"
+              placeholder="توضیحات مربوط به درس..."
+              maxlength="200"
+      ></textarea>
+
+      <p id="subjectMessage" class="auth-message"></p>
+
+      <button type="submit" class="submit-btn">ثبت درس</button>
+
+    </form>
+
+  </div>
+</div>
+
+<!-- ============================== -->
+<!-- پنجره برنامه روزانه -->
+<!-- ============================== -->
+
+<div class="modal-overlay" id="studyTaskModal" aria-hidden="true">
+
+  <div class="modal study-task-modal" role="dialog" aria-modal="true">
+
+    <div class="modal-header">
+      <div>
+        <span class="tag">TAYRO / DAILY PLANNER</span>
+        <h2 id="studyTaskModalTitle">برنامه جدید</h2>
+      </div>
+
+      <button class="close-btn" id="closeStudyTaskModal" type="button">×</button>
+    </div>
+
+    <form id="studyTaskForm">
+
+      <input type="hidden" id="studyTaskId">
+
+      <div class="form-group">
+        <label for="studyTaskTitle">عنوان برنامه</label>
+        <input
+                type="text"
+                id="studyTaskTitle"
+                placeholder="مثلاً مطالعه فصل اول فیزیک"
+                maxlength="120"
+                required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="studyTaskSubject">انتخاب درس</label>
+        <select id="studyTaskSubject">
+          <option value="">بدون انتخاب درس</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="studyTaskDescription">توضیحات</label>
+        <textarea
+                id="studyTaskDescription"
+                placeholder="توضیحات برنامه..."
+                maxlength="500"
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="studyTaskChapter">فصل</label>
+        <input type="text" id="studyTaskChapter" placeholder="مثلاً فصل دوم">
+      </div>
+
+      <div class="form-group">
+        <label for="studyTaskTopic">مبحث</label>
+        <input type="text" id="studyTaskTopic" placeholder="مثلاً حرکت‌شناسی">
+      </div>
+
+      <div class="form-group">
+        <label for="studyTaskDuration">مدت مطالعه (دقیقه)</label>
+        <input type="number" id="studyTaskDuration" min="1" max="1440" value="60" required>
+      </div>
+
+      <div class="form-group">
+        <label for="studyTaskStart">ساعت شروع</label>
+        <input type="time" id="studyTaskStart">
+      </div>
+
+      <div class="form-group">
+        <label for="studyTaskEnd">ساعت پایان</label>
+        <input type="time" id="studyTaskEnd">
+      </div>
+
+      <div class="form-group">
+        <label for="studyTaskPriority">اولویت</label>
+        <select id="studyTaskPriority">
+          <option value="normal">معمولی</option>
+          <option value="high">زیاد</option>
+          <option value="low">کم</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="studyTaskPageStart">از صفحه</label>
+        <input type="number" id="studyTaskPageStart" min="1">
+      </div>
+
+      <div class="form-group">
+        <label for="studyTaskPageEnd">تا صفحه</label>
+        <input type="number" id="studyTaskPageEnd" min="1">
+      </div>
+
+      <div class="form-group">
+        <label for="studyTaskNotes">یادداشت</label>
+        <textarea
+                id="studyTaskNotes"
+                placeholder="یادداشت‌های شخصی..."
+                maxlength="1000"
+        ></textarea>
+      </div>
+
+      <p id="studyTaskMessage" class="auth-message"></p>
+
+      <button type="submit" id="saveStudyTaskBtn" class="submit-btn">
+        ذخیره برنامه
+      </button>
+
+    </form>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

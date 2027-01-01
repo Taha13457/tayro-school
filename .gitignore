@@ -1,0 +1,14 @@
+﻿node_modules/
+.idea/
+
+.env
+.env.*
+!.env.example
+
+*.db
+*.db-shm
+*.db-wal
+
+backend/uploads/
+
+database-copy.txt
